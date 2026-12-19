@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bagno Mauro, listino 2026</title>
+<meta name="theme-color" content="#B4400F">
+<style>
+:root{
+  --ink:#21120A; --amber:#FFC23A; --sand:#FFE3A0; --pale:#FFF3D3;
+  --rust:#B4400F; --orange:#EE7A1B; --sea:#0B4F4B; --line:rgba(33,18,10,.28);
+  --font:"Avenir Next","Century Gothic",Futura,"Trebuchet MS",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--amber);color:var(--ink);font:500 17px/1.45 var(--font);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.glyph{fill:none;stroke:currentColor;stroke-linejoin:miter;stroke-miterlimit:3}
+
+/* Testata */
+.hero{background:linear-gradient(#5A2A14 0,#B4400F 30%,#EE7A1B 62%,#FFB02A 100%);overflow:hidden}
+.hero svg{display:block;overflow:visible;width:100%;max-width:720px;height:auto;margin:0 auto;color:var(--ink)}
+.sun{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(70px)}to{transform:none}}
+.strap{position:relative;margin-top:-2px;background:var(--ink);color:var(--amber);text-align:center;padding:10px 16px 14px;font-weight:700}
+
+/* Struttura */
+main{max-width:1080px;margin:0 auto;padding:28px 16px 40px;display:grid;gap:36px}
+main>*{min-width:0}
+.controls{display:grid;gap:36px;min-width:0}
+.controls>*{min-width:0}
+h2{font-size:1.35rem;line-height:1.2;font-weight:700;margin-bottom:12px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-size:1.35rem;line-height:1.2;font-weight:700;margin-bottom:12px}
+
+/* Scelte */
+.seg{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink)}
+.seg label,.cab label{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px;text-align:center;font-weight:700;cursor:pointer}
+.seg label+label,.cab label+label{border-left:3px solid var(--ink)}
+.seg input,.cab input,.row input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked),.cab label:has(:checked){background:var(--ink);color:var(--amber)}
+label:has(:focus-visible){outline:3px solid var(--sea);outline-offset:3px;z-index:1}
+
+.days{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;gap:12px}
+.step{height:60px;border:3px solid var(--ink);background:var(--sand);font-size:1.9rem;line-height:1;font-weight:700;padding:0}
+.step:active{background:var(--ink);color:var(--amber)}
+.step:disabled{opacity:.35;cursor:default}
+.count{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:1.2rem}
+.count svg{height:52px;width:auto}
+input[type=range]{width:100%;height:44px;margin:8px 0 0;accent-color:var(--ink)}
+.week{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:4px;cursor:pointer}
+.week input{width:24px;height:24px;accent-color:var(--ink);flex:none;margin:0}
+[hidden]{display:none!important}
+
+/* Scalini */
+.stairs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end;height:176px;margin-top:14px;border-bottom:3px solid var(--ink)}
+.stair{border:0;border-radius:0;background:var(--orange);padding:8px 2px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:68px;line-height:1.15;transition:height .25s}
+.stair b{font-size:1rem;font-variant-numeric:tabular-nums}
+.stair span{font-size:.82rem;font-weight:600;white-space:nowrap}
+.stair[aria-pressed=true]{background:var(--ink);color:var(--amber)}
+.hint{font-size:.95rem;margin-top:10px}
+
+/* Elenco posti */
+.rows{border-top:3px solid var(--ink)}
+.row{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;min-height:58px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.row b{font-size:1.1rem}
+.row .tot{font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums;text-align:right}
+.row small{grid-column:1/-1;font-size:.88rem}
+.row:has(:checked){background:var(--ink);color:var(--amber)}
+.cab{display:grid;grid-template-columns:repeat(3,1fr);border:3px solid var(--ink)}
+.cab label{flex-direction:column;line-height:1.2;font-size:.95rem;padding:10px 6px}
+.cab small{font-weight:500;font-size:.85rem;margin-top:3px}
+
+/* Preventivo */
+.quote{background:var(--pale);border:3px solid var(--ink);scroll-margin:12px}
+.quote .top{background:var(--rust);color:#fff;padding:18px 16px}
+.quote .top p{font-weight:600}
+.total{margin:12px 0 8px;color:var(--amber);height:60px}
+.total svg{height:60px;width:auto;max-width:100%;display:block}
+.body{padding:16px}
+.facts{margin:0;display:grid;gap:6px}
+.facts div{display:flex;justify-content:space-between;gap:16px}
+.facts dt,.facts dd{margin:0}
+.facts dd{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.facts .save{color:var(--sea)}
+.tip{background:var(--sea);color:#fff;padding:14px 16px}
+.tip button{margin-top:10px;min-height:44px;padding:8px 16px;border:0;background:var(--amber);color:var(--ink);font-weight:700}
+.alt{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+.alt caption{text-align:left;font-weight:700;font-size:1.1rem;padding:20px 0 6px}
+.alt td{border-top:1px solid var(--line);padding:0}
+.alt td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.alt button{display:block;width:100%;min-height:44px;background:none;border:0;padding:6px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.alt span{display:block;padding:10px 0}
+.alt .on{background:var(--amber)}
+.alt .on td:first-child{padding-left:8px}.alt .on td:last-child{padding-right:8px}
+.share{width:100%;min-height:52px;margin-top:18px;border:0;background:var(--ink);color:var(--amber);font-weight:700}
+.note{font-size:.9rem;margin-top:12px}
+
+/* Barra fissa su cellulare */
+.bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);color:var(--amber);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar p{line-height:1.25;font-size:.9rem;min-width:0}
+.bar strong{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums}
+.bar a{flex:none;background:var(--amber);color:var(--ink);font-weight:700;text-decoration:none;padding:12px 16px}
+
+@media(min-width:900px){
+  body{padding-bottom:0}
+  main{grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start;padding-top:44px}
+  .hero svg{max-width:600px}
+  .bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){.sun{animation:none}.stair{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="hero">
+    <svg viewBox="0 70 400 190" role="img" aria-label="Bagno Ristorante Mauro">
+      <defs>
+        <mask id="strisce">
+          <rect y="60" width="400" height="220" fill="#fff"/>
+          <g fill="#000"><rect y="196" width="400" height="3"/><rect y="208" width="400" height="4"/><rect y="220" width="400" height="5"/><rect y="232" width="400" height="6"/></g>
+        </mask>
+      </defs>
+      <g mask="url(#strisce)"><circle class="sun" cx="214" cy="222" r="56" fill="#FFE04A"/></g>
+      <path d="M-2000 260V249H-30Q45 230 118 246H160V241H182V247H262V243H420V249H2400V260Z" fill="#21120A"/>
+      <g class="glyph" stroke-width="5"><path d="M38 254V88M362 254V74"/></g>
+      <g class="glyph" stroke-width="2.5"><path d="M40 218A356 356 0 0 1 360 218M40 163A406 406 0 0 1 360 163"/></g>
+      <g id="insegna" class="glyph"></g>
+    </svg>
+  </h1>
+  <p class="strap">Listino 2026: scegli i giorni, il prezzo lo vedi subito</p>
+</header>
+
+<main>
+  <div class="controls">
+    <fieldset>
+      <legend>Quando vieni?</legend>
+      <div class="seg">
+        <label><input type="radio" name="periodo" value="giugno">Giugno</label>
+        <label><input type="radio" name="periodo" value="estate" checked>Luglio o agosto</label>
+      </div>
+    </fieldset>
+
+    <section aria-labelledby="t-giorni">
+      <h2 id="t-giorni">Quanti giorni?</h2>
+      <div class="days">
+        <button class="step" id="meno" type="button" aria-label="Un giorno in meno">−</button>
+        <div class="count"><span id="num"></span><span id="numtxt"></span></div>
+        <button class="step" id="piu" type="button" aria-label="Un giorno in più">+</button>
+      </div>
+      <input type="range" id="giorni" min="1" max="31" value="7" aria-labelledby="t-giorni">
+      <label class="week" id="feriale-box"><input type="checkbox" id="feriale"><span>Vengo solo dal lunedì al venerdì</span></label>
+      <div class="stairs" id="scalini"></div>
+      <p class="hint" id="scalini-txt"></p>
+    </section>
+
+    <fieldset>
+      <legend>Quale posto?</legend>
+      <div class="rows" id="posti"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Aggiungi una cabina?</legend>
+      <div class="cab" id="cabine"></div>
+    </fieldset>
+  </div>
+
+  <section class="quote" id="preventivo" aria-labelledby="q-titolo">
+    <div class="top">
+      <p id="q-titolo"></p>
+      <div class="total" id="q-totale"></div>
+      <p id="q-giorno"></p>
+    </div>
+    <div class="tip" id="tip"><p id="tip-txt"></p><button type="button" id="tip-btn"></button></div>
+    <div class="body">
+      <dl class="facts" id="fatti"></dl>
+      <table class="alt"><caption>E se cambio durata?</caption><tbody id="durate"></tbody></table>
+      <button class="share" id="condividi" type="button">Condividi il preventivo</button>
+      <p class="note">Il preventivo non è una prenotazione: la disponibilità va confermata dal Bagno Mauro.</p>
+    </div>
+  </section>
+</main>
+
+<div class="bar"><p><strong id="b-tot"></strong><span id="b-txt"></span></p><a href="#preventivo">Dettagli</a></div>
+<p id="voce" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+
+<script>
+/* =====================================================================
+   PREZZI: per aggiornare il listino si cambia solo questa parte.
+   Valori presi da "stagine 2026.xlsx". I decimali si scrivono col punto.
+     estate   = giornaliero di luglio e agosto
+     giugno   = giornaliero di giugno
+     lugago   = luglio e agosto interi (null = prezzo da chiedere)
+     stagione = tutta la stagione
+     persone  = persone per il calcolo "a testa"
+     scontoEstate: false = nessuno sconto per più giorni a luglio/agosto
+   ===================================================================== */
+const POSTI = [
+  {nome:"Mauro Basic",         estate:25, giugno:23, lugago:900,    stagione:1200, persone:4},
+  {nome:"Mauro Plus S",        estate:33, giugno:30, lugago:1012.5, stagione:1350, persone:4},
+  {nome:"Mauro Plus R",        estate:33, giugno:30, lugago:1012.5, stagione:1350, persone:4},
+  {nome:"Mauro Relax",         estate:30, giugno:30, lugago:1012.5, stagione:1350, persone:4},
+  {nome:"Mauro Confort",       estate:35, giugno:35, lugago:1050,   stagione:1400, persone:4},
+  {nome:"Mauro Beach",         estate:40, giugno:40, lugago:1162.5, stagione:1550, persone:4},
+  {nome:"Mauro Silver",        estate:45, giugno:45, lugago:1275,   stagione:1700, persone:4},
+  {nome:"Mauro Gold",          estate:55, giugno:45, lugago:null,   stagione:4500, persone:4, scontoEstate:false},
+  {nome:"Mauro Grand Confort", estate:60, giugno:50, lugago:1425,   stagione:1900, persone:6},
+  {nome:"Mauro Grand Plus",    estate:70, giugno:55, lugago:1500,   stagione:2000, persone:6},
+  {nome:"Mauro Grand Relax",   estate:70, giugno:55, lugago:1500,   stagione:2000, persone:6}
+];
+const CABINE = [
+  {nome:"Spogliatoio", estate:10, giugno:10, lugago:500,  stagione:600},
+  {nome:"Con doccia",  estate:50, giugno:30, lugago:1000, stagione:1200}
+];
+/* Fasce: dal giorno X in poi, sconto sul giornaliero di luglio/agosto. */
+const FASCE = {
+  estate:[{da:1,sconto:0},{da:5,sconto:.10},{da:12,sconto:.15},{da:20,sconto:.22},{da:26,sconto:.34}],
+  giugno:[{da:1,sconto:0},{da:5,sconto:.25},{da:12,sconto:.30},{da:20,sconto:.40},{da:26,sconto:.50}]
+};
+const MAX = {estate:31, giugno:30};
+const MESE_GIUGNO_EXCEL = 31;      // nel foglio il mese di giugno parte da 31 giornalieri
+const SCONTO_FERIALE = .10;        // giugno, dal lunedì al venerdì
+/* ================== fine della parte con i prezzi ================== */
+
+const $ = id => document.getElementById(id);
+const stato = {periodo:"estate", giorni:7, posto:0, cabina:-1, feriale:false};
+
+const cent = x => Math.round((x + 1e-9) * 100) / 100;
+const euro = x => { const c = cent(x), d = Number.isInteger(c) ? 0 : 2;
+  const [i, f] = c.toFixed(d).split(".");
+  return i.replace(/\B(?=(\d{3})+$)/g, ".") + (f ? "," + f : "") + " €"; };
+const gg = n => n === 1 ? "1 giorno" : n + " giorni";
+const fascia = (p, n) => FASCE[p].filter(f => n >= f.da).pop();
+
+/* Prezzo di una voce per n giorni. A giugno non supera mai i giornalieri sommati. */
+function prezzo(v, p, n, feriale) {
+  const s = fascia(p, n).sconto;
+  if (p === "estate") return cent(v.estate * n * (1 - (v.scontoEstate === false ? 0 : s)));
+  const pieno = v.giugno * n;
+  let t = pieno;
+  if (s) {
+    const correzione = n >= 26 ? MESE_GIUGNO_EXCEL / MAX.giugno : 1;
+    t = Math.min(pieno, v.estate * n * (1 - s) * correzione);
+  }
+  if (feriale && n <= 5) t = Math.min(t, pieno * (1 - SCONTO_FERIALE));
+  return cent(t);
+}
+const voci = () => [POSTI[stato.posto]].concat(stato.cabina < 0 ? [] : [CABINE[stato.cabina]]);
+const totale = (n, vs = voci()) => cent(vs.reduce((a, v) => a + prezzo(v, stato.periodo, n, stato.feriale), 0));
+const fisso = k => { const x = voci().map(v => v[k]); return x.includes(null) ? null : x.reduce((a, b) => a + b, 0); };
+
+/* Lettere e numeri dell'insegna in ferro */
+const G = {
+  "0":"M1 1H9V13H1Z","1":"M3 3.5L6.5 1V14","2":"M0 1H9V7H1V13H10","3":"M0 1H9V13H0M3 7H9","4":"M2 0V9H10M7.5 4V14",
+  "5":"M10 1H1V7H9V13H0","6":"M10 1H1V13H9V7H1","7":"M0 1H9L4 14","8":"M1 1H9V13H1ZM1 7H9","9":"M9 7H1V1H9V13H0",
+  "€":"M10 1H3V13H10M0 5.3H8M0 8.7H8",",":"M2 11.5V16",".":"M2 12V14",
+  A:"M1 14L3.6 1H6.4L9 14M2 9.5H8",B:"M1 1H8V7H9V13H1ZM1 7H8",E:"M10 1H1V13H10M1 7H8",G:"M10 1H1V13H9V7.5H5",
+  I:"M5 0V14",M:"M1 14V1L5 8L9 1V14",N:"M1 14V1L9 13V0",O:"M1 1H9V13H1Z",R:"M1 14V1H9V7H1M5 7L9 14",
+  S:"M10 1H1.5L8.5 13H0",T:"M0 1H10M5 1V14",U:"M1 0V13H9V0"
+};
+function scritta(t, peso = 2) {
+  let x = 0, d = "";
+  for (const c of t) {
+    if (c === " ") { x += 5; continue; }
+    d += `<path transform="translate(${x} 0)" d="${G[c]}"/>`;
+    x += c === "," || c === "." ? 5 : 13;
+  }
+  return `<svg class="glyph" stroke-width="${peso}" viewBox="-1 -1 ${x} 18" aria-hidden="true">${d}</svg>`;
+}
+function arco(t, r, alt, larg, passo, peso) {
+  return [...t].map((c, i) => c === " " ? "" :
+    `<g transform="rotate(${(i - (t.length - 1) / 2) * passo} 200 536) translate(${200 - larg / 2} ${536 - r - alt}) scale(${larg / 10} ${alt / 14})" stroke-width="${peso}"><path d="${G[c]}"/></g>`).join("");
+}
+$("insegna").innerHTML = arco("MAURO", 358, 44, 42, 10.2, 1.9) + arco("BAGNO RISTORANTE", 408, 22, 14.5, 2.78, 2.2);
+
+/* Elementi costruiti una volta sola */
+$("posti").innerHTML = POSTI.map((p, i) =>
+  `<label class="row"><input type="radio" name="posto" value="${i}"${i ? "" : " checked"}><b>${p.nome}</b><span class="tot"></span><small></small></label>`).join("");
+$("cabine").innerHTML = [{nome:"No, grazie"}, ...CABINE].map((c, i) =>
+  `<label><input type="radio" name="cabina" value="${i - 1}"${i ? "" : " checked"}>${c.nome}<small></small></label>`).join("");
+$("scalini").innerHTML = FASCE.estate.map(() => `<button type="button" class="stair"><b></b><span></span></button>`).join("");
+
+function suggerimento(n, t) {
+  let best = null;
+  const prova = (tot, testo, g) => { if (tot !== null && tot < t - .004 && (!best || tot < best.tot)) best = {tot, testo, g}; };
+  for (let k = n + 1; k <= MAX[stato.periodo]; k++) prova(totale(k), gg(k), k);
+  if (stato.periodo === "estate") prova(fisso("lugago"), "luglio e agosto interi");
+  prova(fisso("stagione"), "tutta la stagione");
+  return best;
+}
+
+let tip = null;
+function aggiorna() {
+  const p = stato.periodo, max = MAX[p], n = stato.giorni = Math.min(Math.max(stato.giorni, 1), max);
+  const feriali = p === "giugno" && n <= 5;
+  if (!feriali) stato.feriale = false;
+  $("feriale-box").hidden = !feriali;
+  $("feriale").checked = stato.feriale;
+
+  const t = totale(n), vs = voci(), posto = vs[0];
+  $("giorni").max = max; $("giorni").value = n;
+  $("giorni").setAttribute("aria-valuetext", gg(n));
+  $("meno").disabled = n === 1; $("piu").disabled = n === max;
+  $("num").innerHTML = scritta(String(n), 2.2);
+  $("numtxt").textContent = n === 1 ? "giorno" : "giorni";
+
+  /* scalini: prezzo al giorno del solo posto scelto */
+  const f = FASCE[p], perG = f.map(x => prezzo(posto, p, x.da, stato.feriale) / x.da), alto = Math.max(...perG);
+  [...$("scalini").children].forEach((b, i) => {
+    const fine = i < f.length - 1 ? f[i + 1].da - 1 : max;
+    b.style.height = (perG[i] / alto * 100) + "%";
+    b.children[0].textContent = euro(perG[i]);
+    b.children[1].textContent = f[i].da + "–" + fine + " gg";
+    b.setAttribute("aria-pressed", fascia(p, n) === f[i]);
+    b.setAttribute("aria-label", `Da ${f[i].da} a ${fine} giorni: ${euro(perG[i])} al giorno`);
+  });
+  $("scalini-txt").textContent = p === "estate" && posto.scontoEstate === false
+    ? `${posto.nome}: a luglio e agosto il prezzo al giorno resta lo stesso.`
+    : `${posto.nome}: più giorni prendi, meno paghi al giorno.`;
+
+  document.querySelectorAll("#posti .row").forEach((r, i) => {
+    const x = totale(n, [POSTI[i]]);
+    r.querySelector(".tot").textContent = euro(x);
+    r.querySelector("small").textContent = n === 1 ? "al giorno" : `${euro(x / n)} al giorno`;
+  });
+  document.querySelectorAll("#cabine small").forEach((s, i) => s.textContent = i ? "+ " + euro(totale(n, [CABINE[i - 1]])) : "");
+
+  /* preventivo */
+  const nome = posto.nome + (stato.cabina < 0 ? "" : " e cabina " + CABINE[stato.cabina].nome.toLowerCase());
+  const quando = p === "giugno" ? (stato.feriale ? "a giugno, dal lunedì al venerdì" : "a giugno") : "a luglio o agosto";
+  $("q-titolo").textContent = `${nome}, ${gg(n)} ${quando}`;
+  $("q-totale").innerHTML = scritta(euro(t)) ;
+  $("q-totale").setAttribute("role", "img"); $("q-totale").setAttribute("aria-label", "Totale " + euro(t));
+  $("q-giorno").textContent = n === 1 ? "Prezzo giornaliero" : euro(t / n) + " al giorno";
+  $("b-tot").textContent = euro(t);
+  $("b-txt").textContent = `${gg(n)}, ${posto.nome}${stato.cabina < 0 ? "" : " + cabina"}`;
+
+  const pieno = vs.reduce((a, v) => a + v[p] * n, 0), righe = [];
+  if (vs.length > 1) vs.forEach((v, i) => righe.push([i ? "Cabina " + v.nome.toLowerCase() : v.nome, euro(totale(n, [v]))]));
+  if (pieno - t > .004) {
+    righe.push([`${gg(n)} a prezzo giornaliero`, euro(pieno)]);
+    righe.push(["Risparmi", euro(pieno - t), "save"]);
+  }
+  righe.push([`A testa al giorno, in ${posto.persone}`, euro(t / n / posto.persone)]);
+  $("fatti").innerHTML = righe.map(r => `<div class="${r[2] || ""}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+
+  tip = suggerimento(n, t);
+  $("tip").hidden = !tip;
+  if (tip) {
+    $("tip-txt").textContent = `Ti conviene prendere ${tip.testo}: paghi ${euro(tip.tot)}, cioè ${euro(t - tip.tot)} in meno.`;
+    $("tip-btn").hidden = !tip.g;
+    if (tip.g) $("tip-btn").textContent = "Passa a " + gg(tip.g);
+  }
+
+  const durate = [1, 3, 7, 14, 21, max].map(k =>
+    `<tr class="${k === n ? "on" : ""}"><td><button type="button" data-g="${k}">${gg(k)}${k === max ? " (il mese)" : ""}</button></td><td>${euro(totale(k))}</td></tr>`);
+  const pacchetto = (k, testo) => { const x = fisso(k);
+    durate.push(`<tr><td><span>${testo}</span></td><td>${x === null ? "da chiedere" : euro(x)}</td></tr>`); };
+  if (p === "estate") pacchetto("lugago", "Luglio e agosto interi");
+  pacchetto("stagione", "Tutta la stagione");
+  $("durate").innerHTML = durate.join("");
+  clearTimeout(aggiorna.v);
+  aggiorna.v = setTimeout(() => $("voce").textContent = `Totale ${euro(t)} per ${gg(n)}`, 500);
+}
+
+/* Comandi */
+const vai = n => { stato.giorni = n; aggiorna(); };
+$("meno").onclick = () => vai(stato.giorni - 1);
+$("piu").onclick = () => vai(stato.giorni + 1);
+$("giorni").oninput = e => vai(+e.target.value);
+$("feriale").onchange = e => { stato.feriale = e.target.checked; aggiorna(); };
+$("scalini").onclick = e => { const b = e.target.closest("button"); if (b) vai(FASCE[stato.periodo][[...b.parentNode.children].indexOf(b)].da); };
+$("durate").onclick = e => { const b = e.target.closest("button"); if (!b) return; const g = b.dataset.g; vai(+g); document.querySelector(`#durate [data-g="${g}"]`).focus({preventScroll:true}); };
+$("tip-btn").onclick = () => { if (tip && tip.g) vai(tip.g); };
+document.addEventListener("change", e => {
+  const {name, value} = e.target;
+  if (name === "periodo") stato.periodo = value;
+  else if (name === "posto" || name === "cabina") stato[name] = +value;
+  else return;
+  aggiorna();
+});
+$("condividi").onclick = async () => {
+  const testo = `Bagno Mauro, listino 2026\n${$("q-titolo").textContent}\nTotale: ${euro(totale(stato.giorni))}`;
+  const b = $("condividi");
+  try {
+    if (navigator.share) { await navigator.share({text: testo}); return; }
+    await navigator.clipboard.writeText(testo);
+    b.textContent = "Preventivo copiato";
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    const a = document.createElement("textarea"); a.value = testo; document.body.append(a); a.select();
+    b.textContent = document.execCommand("copy") ? "Preventivo copiato" : "Copia non riuscita"; a.remove();
+  }
+  setTimeout(() => b.textContent = "Condividi il preventivo", 2500);
+};
+/* dopo un ricaricamento il browser può ricordare le scelte vecchie */
+document.querySelectorAll("input[type=radio]").forEach(r => r.checked = r.defaultChecked);
+aggiorna();
+</script>
+</body>
+</html>
